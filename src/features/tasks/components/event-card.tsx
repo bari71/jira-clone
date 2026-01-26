@@ -1,15 +1,12 @@
-import { Project } from "@/features/projects/types";
 import { TaskStatus } from "../types";
 import { cn } from "@/lib/utils";
 import { MemberAvatar } from "@/features/members/components/member-avatar";
-import { ProjectAvatar } from "@/features/projects/components/project-avatar";
 import { useRouter } from "next/navigation";
 import { useWorkspaceId } from "@/features/workspaces/hooks/use-workspace-id";
 
 interface EventCardProps {
     title: string;
     assignee: any;
-    project: Project;
     status: TaskStatus;
     id: string;
 };
@@ -22,7 +19,7 @@ const statusColorMap: Record<TaskStatus, string> = {
     [TaskStatus.DONE]: 'border-l-emerald-500',
 }
 
-export const EventCard = ({ title, assignee, project, status, id }: EventCardProps) => {
+export const EventCard = ({ title, assignee, status, id }: EventCardProps) => {
     const workspaceId = useWorkspaceId();
     const router = useRouter();
 
@@ -43,11 +40,6 @@ export const EventCard = ({ title, assignee, project, status, id }: EventCardPro
                 <div className="flex items-center gap-x-1">
                     <MemberAvatar
                         name={assignee?.name}
-                    />
-                    <div className="size-1 rounded-full bg-neutral-300"/>
-                    <ProjectAvatar
-                        name={project?.name}
-                        image={project?.imageUrl}
                     />
                 </div>
             </div>

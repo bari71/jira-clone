@@ -1,10 +1,9 @@
 'use client';
 
-import { ArrowUpDown, Link, MoreHorizontal, MoreVertical } from "lucide-react";
+import { ArrowUpDown, MoreVertical } from "lucide-react";
 import { ColumnDef } from "@tanstack/react-table";
 import { Task } from "../types";
 import { Button } from "@/components/ui/button";
-import { ProjectAvatar } from "@/features/projects/components/project-avatar";
 import { MemberAvatar } from "@/features/members/components/member-avatar";
 import { TaskDate } from "./task-date";
 import { Badge } from "@/components/ui/badge";
@@ -30,34 +29,6 @@ export const columns: ColumnDef<Task>[] = [
 
             return (
                 <p className="line-clamp-1">{name}</p>
-            )
-        },
-    },
-    {
-        accessorKey: "project",
-        header: ({ column }) => {
-            return (
-              <Button
-                variant="ghost"
-                onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-              >
-                Project
-                <ArrowUpDown className="ml-2 h-4 w-4" />
-              </Button>
-            )
-        },
-        cell: ({ row }) => {
-            const project = row.original.project;
-
-            return (
-                <div className="flex items-center gap-x-2 text-sm font-medium">
-                    <ProjectAvatar
-                        className="size-6"
-                        name={project.name}
-                        image={project.imageUrl}
-                    />
-                    <p className="line-clamp-1">{project.name}</p>
-                </div>
             )
         },
     },
@@ -131,10 +102,8 @@ export const columns: ColumnDef<Task>[] = [
         id: "actions",
         cell: ({ row }) => {
             const id = row.original.$id;
-            const projectId = row.original.projectId;
-
             return (
-                <TaskActions id={id} projectId={projectId}>
+                <TaskActions id={id}>
                     <Button variant="ghost" className="size-8 p-0">
                         <MoreVertical className="size-4" />
                     </Button>

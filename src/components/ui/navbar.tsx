@@ -9,15 +9,11 @@ const pathnnameMap = {
         title: "My Tasks",
         description: "View all your tasks here",
     },
-    "projects": {
-        title: "My Projects",
-        description: "View all tasks of your project here",
-    }
 }
 
 const defaultMap = {
     title: "Home",
-    description: "Monitor all of your projects and tasks here",
+    description: "Monitor all of your workspace tasks here",
 }
 
 export const Navbar = () => {

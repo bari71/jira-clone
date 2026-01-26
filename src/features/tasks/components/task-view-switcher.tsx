@@ -17,16 +17,9 @@ import { useCallback } from "react";
 import { TaskStatus } from "../types";
 import { useBulkUpdateTasks } from "../api/use-bulk-update-tasks";
 import { DataCalendar } from "./data-calendar";
-import { useProjectId } from "@/features/projects/hooks/use-project-id";
-
-interface TaskViewSwitcherProps {
-    hideProjectFilter?: boolean;
-};
-
-export const TaskViewSwitcher = ({ hideProjectFilter }: TaskViewSwitcherProps) => {
+export const TaskViewSwitcher = () => {
     const [{
         status,
-        projectId,
         assigneeId,
         dueDate,
     }] = useTaskFilters();
@@ -37,8 +30,7 @@ export const TaskViewSwitcher = ({ hideProjectFilter }: TaskViewSwitcherProps) =
 
 
     const workspaceId = useWorkspaceId();
-    const paramProjectId = useProjectId();
-    const { data: tasks, isLoading: isLoadingTasks } = useGetTasks({ workspaceId, status, projectId: paramProjectId || projectId, assigneeId, dueDate });
+    const { data: tasks, isLoading: isLoadingTasks } = useGetTasks({ workspaceId, status, assigneeId, dueDate });
     const { open } = useCreateTaskModal();
 
     const { mutate: bulkUpdate } = useBulkUpdateTasks();
@@ -84,7 +76,7 @@ export const TaskViewSwitcher = ({ hideProjectFilter }: TaskViewSwitcherProps) =
                     </Button>
                 </div>
                 <Separator className="my-4"/>
-                <DataFilters hideProjectFilter={hideProjectFilter}/>
+                <DataFilters />
                 <Separator className="my-4"/>
                 {isLoadingTasks ? (
                     <div className="w-full border rounded-lg h-[200px] flex flex-col items-center justify-center">

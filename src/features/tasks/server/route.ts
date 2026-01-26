@@ -2,15 +2,12 @@ import { sessionMiddleware } from "@/lib/session-middleware";
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 import { createTaskSchema } from "../schemas";
-import { DATABASE_ID, MEMBERS_ID, PROJECTS_ID, TASKS_ID } from "@/lib/config";
+import { DATABASE_ID, MEMBERS_ID, TASKS_ID } from "@/lib/config";
 import { ID, Query } from "node-appwrite";
 import { getMember } from "@/features/members/utils";
 import z from "zod";
 import { Task, TaskStatus } from "../types";
 import { createAdminClient } from "@/lib/appwrite";
-import { Project } from "@/features/projects/types";
-import { findPositionOfBar } from "recharts/types/util/ChartUtils";
-import WorkspaceSettingsPage from "@/app/(standalone)/workspaces/[workspaceId]/settings/page";
 
 const app = new Hono()
     .get(
@@ -20,7 +17,6 @@ const app = new Hono()
             "query",
             z.object({
                 workspaceId: z.string(),
-                projectId: z.string().nullish(),
                 assigneeId: z.string().nullish(),
                 status: z.enum(TaskStatus).nullish(),
                 search: z.string().nullish(),
@@ -34,7 +30,6 @@ const app = new Hono()
 
             const {
                 workspaceId,
-                projectId,
                 status,
                 search,
                 assigneeId,
@@ -55,11 +50,6 @@ const app = new Hono()
                 Query.equal("workspaceId", workspaceId),
                 Query.orderDesc("$createdAt")
             ]
-
-            if (projectId) {
-                console.log("projectId: ", projectId);
-                query.push(Query.equal("projectId", projectId));
-            }
 
             if (status) {
                 console.log("status: ", status);
@@ -87,14 +77,8 @@ const app = new Hono()
                 query
             );
 
-            const projectIds = tasks.documents.map((task) => task.projectId);
             const assigneeIds = tasks.documents.map((task) => task.assigneeId);
 
-            const projects = await databases.listDocuments<Project>(
-                DATABASE_ID,
-                PROJECTS_ID,
-                projectIds.length > 0 ? [Query.contains('$id', projectIds)] : []
-            )
             const members = await databases.listDocuments(
                 DATABASE_ID,
                 MEMBERS_ID,
@@ -114,11 +98,9 @@ const app = new Hono()
             )
 
             const populatedTasks = tasks.documents.map((task) => {
-                const project = projects.documents.find((project) => project.$id === task.projectId);
                 const assignee = assignees.find((assignee) => assignee.$id === task.assigneeId);
                 return {
                     ...task,
-                    project,
                     assignee,
                 }
             })
@@ -138,7 +120,7 @@ const app = new Hono()
         async (c) => {
             const user = c.get('user');
             const databases = c.get('databases');
-            const { name, projectId, status, dueDate, assigneeId, workspaceId } = c.req.valid('json');
+            const { name, status, dueDate, assigneeId, workspaceId } = c.req.valid('json');
 
             const member = await getMember({
                 databases,
@@ -174,7 +156,6 @@ const app = new Hono()
                     name,
                     status,
                     workspaceId,
-                    projectId,
                     dueDate,
                     assigneeId,
                     position: newPosition,
@@ -224,7 +205,7 @@ const app = new Hono()
         async (c) => {
             const user = c.get('user');
             const databases = c.get('databases');
-            const { name, projectId, status, dueDate, assigneeId, description } = c.req.valid('json');
+            const { name, status, dueDate, assigneeId, description } = c.req.valid('json');
             const { taskId } = c.req.param();
 
             const existingTask = await databases.getDocument(
@@ -250,7 +231,6 @@ const app = new Hono()
                 {
                     name,
                     status,
-                    projectId,
                     dueDate,
                     assigneeId,
                     description
@@ -285,12 +265,6 @@ const app = new Hono()
                 return c.json({ error: 'Unauthorized' }, 401);
             }
 
-            const project = await databases.getDocument(
-                DATABASE_ID,
-                PROJECTS_ID,
-                task.projectId
-            );
-
             const member = await databases.getDocument(
                 DATABASE_ID,
                 MEMBERS_ID,
@@ -309,7 +283,6 @@ const app = new Hono()
             return c.json({
                 data: {
                     ...task,
-                    project,
                     assignee,
                 }
             })

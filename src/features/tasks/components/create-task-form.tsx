@@ -10,28 +10,21 @@ import { Separator } from "@/components/ui/separator";
 import { FormControl, Form, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { ImageIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useWorkspaceId } from "@/features/workspaces/hooks/use-workspace-id";
 import { TaskStatus } from "../types";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MemberAvatar } from "@/features/members/components/member-avatar";
-import { ProjectAvatar } from "@/features/projects/components/project-avatar";
 
 interface CreateTaskFormProps {
     onCancel?: () => void;
-    projectOptions: { id: string, name: string, imageUrl: string }[];
     memberOptions: { id: string, name: string }[];
 }
 
-export const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: CreateTaskFormProps) => {
+export const CreateTaskForm = ({ onCancel, memberOptions }: CreateTaskFormProps) => {
     const workspaceId = useWorkspaceId();
 
-    const router = useRouter();
     const form = useForm<z.infer<typeof createTaskSchema>>({
         resolver: zodResolver(createTaskSchema),
         defaultValues: {
@@ -172,46 +165,6 @@ export const CreateTaskForm = ({ onCancel, projectOptions, memberOptions }: Crea
                                     </FormItem>
                                 )}
                             />
-
-
-
-                            <FormField
-                                control={form.control}
-                                name="projectId"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>
-                                            Project
-                                        </FormLabel>
-                                        <Select
-                                            defaultValue={field.value}
-                                            onValueChange={field.onChange}
-                                        >
-                                            <FormControl>
-                                                <SelectTrigger>
-                                                    <SelectValue placeholder="Select project"/>
-                                                </SelectTrigger>
-                                            </FormControl>
-                                            <FormMessage />
-                                            <SelectContent>
-                                                {projectOptions.map((project) => (
-                                                    <SelectItem key={project.id} value={project.id}>
-                                                        <div className="flex items-center gap-x-2">
-                                                            <ProjectAvatar
-                                                                className="size-6"
-                                                                name={project.name}
-                                                                image={project.imageUrl}
-                                                            />
-                                                            {project.name}
-                                                        </div>
-                                                    </SelectItem>
-                                                ))}
-                                            </SelectContent>
-                                        </Select>                            
-                                    </FormItem>
-                                )}
-                            />
-
 
 
 

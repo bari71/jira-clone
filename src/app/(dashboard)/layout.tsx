@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/ui/navbar"
 import { Sidebar } from "@/components/ui/sidebar"
-import { CreateProjectModal } from "@/features/projects/components/create-project-modal"
 import { CreateTaskModal } from "@/features/tasks/components/create-task-modal"
 import { EditTaskModal } from "@/features/tasks/components/edit-task-modal"
 import { CreateWorkspaceModal } from "@/features/workspaces/components/create-workspace-modal"
@@ -13,7 +12,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     return (
         <div className="min-h-screen">
             <CreateWorkspaceModal/>
-            <CreateProjectModal />
             <CreateTaskModal />
             <EditTaskModal />
             <div className="flex w-full h-full">

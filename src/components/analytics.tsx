@@ -1,8 +1,8 @@
-import { ProjectAnalyticsResponseType } from "@/features/projects/api/use-get-project-analytics"
+import { WorkspaceAnalyticsResponseType } from "@/features/workspaces/api/use-get-workspace-analytics"
 import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { AnalyticsCard } from "./ui/analytics-card"
 
-export const Analytics = ({ data }: ProjectAnalyticsResponseType) => {
+export const Analytics = ({ data }: WorkspaceAnalyticsResponseType) => {
     return (
         <ScrollArea className="border rounded-lg w-full whitespace-nowrap shrink-0">
             <div className='w-full flex flex-row'>

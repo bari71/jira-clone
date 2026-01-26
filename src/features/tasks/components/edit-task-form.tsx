@@ -9,30 +9,20 @@ import { Separator } from "@/components/ui/separator";
 import { FormControl, Form, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { ImageIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { useWorkspaceId } from "@/features/workspaces/hooks/use-workspace-id";
-import { Task, TaskStatus } from "../types";
+import { TaskStatus } from "../types";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MemberAvatar } from "@/features/members/components/member-avatar";
-import { ProjectAvatar } from "@/features/projects/components/project-avatar";
 import { useUpdateTask } from "../api/use-update-task";
 
 interface EditTaskFormProps {
     onCancel?: () => void;
-    projectOptions: { id: string, name: string, imageUrl: string }[];
     memberOptions: { id: string, name: string }[];
     initialValues: any;
 }
 
-export const EditTaskForm = ({ onCancel, projectOptions, memberOptions, initialValues }: EditTaskFormProps) => {
-    const workspaceId = useWorkspaceId();
-
-    const router = useRouter();
+export const EditTaskForm = ({ onCancel, memberOptions, initialValues }: EditTaskFormProps) => {
     const form = useForm<z.infer<typeof createTaskSchema>>({
         resolver: zodResolver(createTaskSchema.omit({ workspaceId: true, description: true })),
         defaultValues: {
@@ -174,46 +164,6 @@ export const EditTaskForm = ({ onCancel, projectOptions, memberOptions, initialV
                                     </FormItem>
                                 )}
                             />
-
-
-
-                            <FormField
-                                control={form.control}
-                                name="projectId"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>
-                                            Project
-                                        </FormLabel>
-                                        <Select
-                                            defaultValue={field.value}
-                                            onValueChange={field.onChange}
-                                        >
-                                            <FormControl>
-                                                <SelectTrigger>
-                                                    <SelectValue placeholder="Select project"/>
-                                                </SelectTrigger>
-                                            </FormControl>
-                                            <FormMessage />
-                                            <SelectContent>
-                                                {projectOptions.map((project) => (
-                                                    <SelectItem key={project.id} value={project.id}>
-                                                        <div className="flex items-center gap-x-2">
-                                                            <ProjectAvatar
-                                                                className="size-6"
-                                                                name={project.name}
-                                                                image={project.imageUrl}
-                                                            />
-                                                            {project.name}
-                                                        </div>
-                                                    </SelectItem>
-                                                ))}
-                                            </SelectContent>
-                                        </Select>                            
-                                    </FormItem>
-                                )}
-                            />
-
 
 
 

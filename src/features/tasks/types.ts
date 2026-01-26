@@ -13,8 +13,11 @@ export type Task = Models.Document & {
     status: TaskStatus;
     workspaceId: string;
     assigneeId: string;
-    projectId: string;
     position: number;
     dueDate: string;
     description?: string;
+    assignee?: Models.Document & {
+        name?: string;
+        email?: string;
+    };
 } 

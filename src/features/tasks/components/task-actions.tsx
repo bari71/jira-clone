@@ -13,11 +13,10 @@ import { useEditTaskModal } from "../hooks/use-edit-task-modal";
 
 interface TaskActionsProps {
     id: string;
-    projectId: string;
     children: React.ReactNode;
 }
 
-export const TaskActions = ({ id, projectId, children }: TaskActionsProps) => {
+export const TaskActions = ({ id, children }: TaskActionsProps) => {
     const router = useRouter();
     const workspaceId = useWorkspaceId();
 
@@ -41,10 +40,6 @@ export const TaskActions = ({ id, projectId, children }: TaskActionsProps) => {
         router.push(`/workspaces/${workspaceId}/tasks/${id}`);
     }
 
-    const onOpenProject = () => {
-        router.push(`/workspaces/${workspaceId}/projects/${projectId}`);
-    }
-
     return (
         <div className="flex justify-end">
             <ConfirmDialog />
@@ -59,14 +54,6 @@ export const TaskActions = ({ id, projectId, children }: TaskActionsProps) => {
                     >
                         <ExternalLinkIcon className="size-4 mr-2 stroke-2" />
                         Task Details
-                    </DropdownMenuItem>
-
-                    <DropdownMenuItem
-                        onClick={onOpenProject}
-                        className="font-medium p-[10px]"
-                    >
-                        <ExternalLinkIcon className="size-4 mr-2 stroke-2" />
-                        Open Project
                     </DropdownMenuItem>
 
                     <DropdownMenuItem

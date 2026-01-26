@@ -10,7 +10,7 @@ const TasksPage = async () => {
 
     return (
         <div className='h-full flex flex-col'>
-            <TaskViewSwitcher hideProjectFilter={true}/>
+            <TaskViewSwitcher />
         </div>
     )
 }

@@ -4,7 +4,6 @@ import { TaskStatus } from "../types";
 
 interface UseGetTasksProps {
     workspaceId: string;
-    projectId?: string | null;
     status?: TaskStatus | null;
     search?: string | null;
     assigneeId?: string | null;
@@ -13,7 +12,6 @@ interface UseGetTasksProps {
 
 export const useGetTasks = ({ 
     workspaceId, 
-    projectId, 
     status, 
     search, 
     assigneeId, 
@@ -23,7 +21,6 @@ export const useGetTasks = ({
         queryKey: [
             'tasks', 
             workspaceId,
-            projectId,
             status,
             search,
             assigneeId,
@@ -33,7 +30,6 @@ export const useGetTasks = ({
             const response = await client.api.tasks.$get({
                 query: {
                     workspaceId,
-                    projectId: projectId ?? undefined,
                     status: status ?? undefined,
                     search: search ?? undefined,
                     assigneeId: assigneeId ?? undefined,
