@@ -1,53 +1,53 @@
-import { WorkspaceAnalyticsResponseType } from "@/features/workspaces/api/use-get-workspace-analytics"
+import { ClientAnalyticsResponseType } from "@/features/clients/api/use-get-client-analytics"
 import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { AnalyticsCard } from "./ui/analytics-card"
 
-export const Analytics = ({ data }: WorkspaceAnalyticsResponseType) => {
+export const Analytics = ({ data }: ClientAnalyticsResponseType) => {
     return (
         <ScrollArea className="border rounded-lg w-full whitespace-nowrap shrink-0">
             <div className='w-full flex flex-row'>
                 <div className='flex items-center flex-1'>
                     <AnalyticsCard
-                        title="Total Tasks"
-                        value={data.taskCount.toString()}
-                        variant={data.taskDifference > 0 ? 'up' : 'down'}
-                        increaseValue={data.taskDifference}
+                        title="Total Properties"
+                        value={data.propertyCount.toString()}
+                        variant={data.propertyDifference > 0 ? 'up' : 'down'}
+                        increaseValue={data.propertyDifference}
                     />
                 </div>
 
                 <div className='flex items-center flex-1'>
                     <AnalyticsCard
-                        title="Assigned Tasks"
-                        value={data.assignedTaskCount.toString()}
-                        variant={data.assignedTaskDifference > 0 ? 'up' : 'down'}
-                        increaseValue={data.assignedTaskDifference}
+                        title="Assigned Properties"
+                        value={data.assignedPropertyCount.toString()}
+                        variant={data.assignedPropertyDifference > 0 ? 'up' : 'down'}
+                        increaseValue={data.assignedPropertyDifference}
                     />
                 </div>
 
                 <div className='flex items-center flex-1'>
                     <AnalyticsCard
-                        title="Completed Tasks"
-                        value={data.completedTaskCount.toString()}
-                        variant={data.completedTaskDifference > 0 ? 'up' : 'down'}
-                        increaseValue={data.completedTaskDifference}
+                        title="Completed Properties"
+                        value={data.completedPropertyCount.toString()}
+                        variant={data.completedPropertyDifference > 0 ? 'up' : 'down'}
+                        increaseValue={data.completedPropertyDifference}
                     />
                 </div>
 
                 <div className='flex items-center flex-1'>
                     <AnalyticsCard
-                        title="Overdue Tasks"
-                        value={data.overdueTaskCount.toString()}
-                        variant={data.overdueTaskDifference > 0 ? 'up' : 'down'}
-                        increaseValue={data.overdueTaskDifference}
+                        title="Overdue Properties"
+                        value={data.overduePropertyCount.toString()}
+                        variant={data.overduePropertyDifference > 0 ? 'up' : 'down'}
+                        increaseValue={data.overduePropertyDifference}
                     />
                 </div>
 
                 <div className='flex items-center flex-1'>
                     <AnalyticsCard
-                        title="Incomplete Tasks"
-                        value={data.incompleteTaskCount.toString()}
-                        variant={data.incompleteTaskDifference > 0 ? 'up' : 'down'}
-                        increaseValue={data.incompleteTaskDifference}
+                        title="Incomplete Properties"
+                        value={data.incompletePropertyCount.toString()}
+                        variant={data.incompletePropertyDifference > 0 ? 'up' : 'down'}
+                        increaseValue={data.incompletePropertyDifference}
                     />
                 </div>
             </div>

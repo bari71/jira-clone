@@ -2,7 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Separator } from "./separator"
 import { Navigation } from "./navigation"
-import { WorkspaceSwitcher } from "./workspace-switcher"
+import { ClientSwitcher } from "./client-switcher"
 
 export const Sidebar = () => {
     return (
@@ -11,7 +11,7 @@ export const Sidebar = () => {
                 <Image src="/logo.svg" alt="logo" width={164} height={48} />
             </Link>
             <Separator className="my-4"/>
-            <WorkspaceSwitcher/>
+            <ClientSwitcher/>
             <Separator className="my-4"/>
             <Navigation/>
         </aside>

@@ -1,17 +1,17 @@
 import { Hono } from 'hono';
 import { handle } from 'hono/vercel';
 import auth from '@/features/auth/server/route';
-import workspaces from '@/features/workspaces/server/route';
+import clients from '@/features/clients/server/route';
 import members from '@/features/members/server/route';
-import tasks from '@/features/tasks/server/route';
+import properties from '@/features/properties/server/route';
 
 const app = new Hono().basePath('/api');
 
 const routes = app
     .route('/auth', auth)
-    .route('/workspaces', workspaces)
+    .route('/clients', clients)
     .route('/members', members)
-    .route('/tasks', tasks)
+    .route('/properties', properties)
     
 export const POST = handle(app)
 export const GET = handle(app)

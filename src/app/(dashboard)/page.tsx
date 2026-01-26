@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getCurrent } from '../../features/auth/queries';
-import { CreateWorkspaceForm } from '@/features/workspaces/components/create-workspace-form';
-import { getWorkspaces } from '@/features/workspaces/queries';
+import { CreateClientForm } from '@/features/clients/components/create-client-form';
+import { getClients } from '@/features/clients/queries';
 
 
 const Home = async () => {
@@ -11,11 +11,11 @@ const Home = async () => {
     redirect('/sign-in')
   }
 
-  const workspaces = await getWorkspaces();
-  if (workspaces.total === 0) {
-    redirect('/workspaces/create');
+  const clients = await getClients();
+  if (clients.total === 0) {
+    redirect('/clients/create');
   } else {
-    redirect(`/workspaces/${workspaces.documents[0].$id}`);
+    redirect(`/clients/${clients.documents[0].$id}`);
   }
 }
 

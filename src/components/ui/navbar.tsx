@@ -5,15 +5,15 @@ import { UserButton } from "@/features/auth/components/user-button"
 import { MobileSidebar } from "./mobile-sidebar"
 
 const pathnnameMap = {
-    "tasks": {
-        title: "My Tasks",
-        description: "View all your tasks here",
+    "properties": {
+        title: "My Properties",
+        description: "View all your properties here",
     },
 }
 
 const defaultMap = {
     title: "Home",
-    description: "Monitor all of your workspace tasks here",
+    description: "Monitor all of your client properties here",
 }
 
 export const Navbar = () => {

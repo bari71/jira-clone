@@ -2,17 +2,17 @@ import { useQuery } from "@tanstack/react-query";
 import { client } from "@/lib/rpc";
 
 interface useGetMembersProps {
-    workspaceId: string;
+    clientId: string;
 }
 
 
 export const useGetMembers = ({
-    workspaceId,
+    clientId,
 } : useGetMembersProps) => {
     const query = useQuery({
-        queryKey: ['members', workspaceId],
+        queryKey: ['members', clientId],
         queryFn: async () => {
-            const response = await client.api.members.$get( { query: { workspaceId } } ) // uses axios under the hood
+            const response = await client.api.members.$get( { query: { clientId } } ) // uses axios under the hood
 
             if (!response.ok) {
                 throw new Error('Failed to get members');

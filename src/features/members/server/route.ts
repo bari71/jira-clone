@@ -12,28 +12,28 @@ const app = new Hono()
     .get(
         '/',
         sessionMiddleware,
-        zValidator('query', z.object({ workspaceId: z.string() })),
+        zValidator('query', z.object({ clientId: z.string() })),
         async (c) => {
             const { users } = await createAdminClient();
             const databases = c.get('databases')
             const user = c.get('user')
-            const { workspaceId } = c.req.valid('query')
+            const { clientId } = c.req.valid('query')
 
             const member = await getMember({
                 databases,
-                workspaceId,
+                clientId,
                 userId: user.$id,
             })
 
             if (!member) {
-                return c.json({ error: 'You are not a member of this workspace' }, 401)
+                return c.json({ error: 'You are not a member of this client' }, 401)
             }
 
             const members = await databases.listDocuments<Member>(
                 DATABASE_ID,
                 MEMBERS_ID,
                 [
-                    Query.equal('workspaceId', workspaceId)
+                    Query.equal('clientId', clientId)
                 ]
             )
 
@@ -70,26 +70,26 @@ const app = new Hono()
                 memberId,
             );
 
-            const allMembersInWorkspace = await databases.listDocuments(
+            const allMembersInClient = await databases.listDocuments(
                 DATABASE_ID,
                 MEMBERS_ID,
                 [
-                    Query.equal('workspaceId', memberToDelete.workspaceId)
+                    Query.equal('clientId', memberToDelete.clientId)
                 ],
             );
 
-            if (allMembersInWorkspace.documents.length === 1) {
-                return c.json({ error: 'You cannot delete the last member of the workspace' }, 400)
+            if (allMembersInClient.documents.length === 1) {
+                return c.json({ error: 'You cannot delete the last member of the client' }, 400)
             }
             
             const member = await getMember({
                 databases,
-                workspaceId: memberToDelete.workspaceId,
+                clientId: memberToDelete.clientId,
                 userId: user.$id,
             })
 
             if (!member) {
-                return c.json({ error: 'You are not a member of this workspace' }, 401)
+                return c.json({ error: 'You are not a member of this client' }, 401)
             }
 
             if (member.$id !== memberToDelete.$id && member.role !== MemberRole.ADMIN) {
@@ -123,34 +123,34 @@ const app = new Hono()
                 memberId,
             );
 
-            const allMembersInWorkspace = await databases.listDocuments(
+            const allMembersInClient = await databases.listDocuments(
                 DATABASE_ID,
                 MEMBERS_ID,
                 [
-                    Query.equal('workspaceId', memberToUpdate.workspaceId)
+                    Query.equal('clientId', memberToUpdate.clientId)
                 ],
             );
 
-            if (allMembersInWorkspace.documents.length === 1) {
-                return c.json({ error: 'You cannot delete the last member of the workspace' }, 400)
+            if (allMembersInClient.documents.length === 1) {
+                return c.json({ error: 'You cannot delete the last member of the client' }, 400)
             }
             
             const member = await getMember({
                 databases,
-                workspaceId: memberToUpdate.workspaceId,
+                clientId: memberToUpdate.clientId,
                 userId: user.$id,
             })
 
             if (!member) {
-                return c.json({ error: 'You are not a member of this workspace' }, 401)
+                return c.json({ error: 'You are not a member of this client' }, 401)
             }
 
             if (member.role !== MemberRole.ADMIN) {
                 return c.json({ error: 'You are not authorized to delete this member' }, 401)
             }
 
-            if (allMembersInWorkspace.documents.length === 1) {
-                return c.json({ error: 'You cannot downgrade the only member of the workspace' }, 400)
+            if (allMembersInClient.documents.length === 1) {
+                return c.json({ error: 'You cannot downgrade the only member of the client' }, 400)
             }
 
             await databases.updateDocument(

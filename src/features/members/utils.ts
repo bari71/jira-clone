@@ -4,19 +4,19 @@ import { DATABASE_ID, MEMBERS_ID } from "@/lib/config";
 interface GetMemberProps {
     databases: Databases;
     userId: string;
-    workspaceId: string;
+    clientId: string;
 }
 
 export const getMember = async ({
     databases,
-    workspaceId,
+    clientId,
     userId,
 }: GetMemberProps) => {
     const members = await databases.listDocuments(
         DATABASE_ID,
         MEMBERS_ID,
         [
-            Query.equal('workspaceId', workspaceId), 
+            Query.equal('clientId', clientId), 
             Query.equal('userId', userId)
         ]
     )

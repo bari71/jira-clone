@@ -7,7 +7,7 @@ import Link from "next/link"
 import { GoCheckCircle, GoCheckCircleFill, GoHome } from "react-icons/go"
 import { GoHomeFill } from "react-icons/go"
 
-import { useWorkspaceId } from "@/features/workspaces/hooks/use-workspace-id";
+import { useClientId } from "@/features/clients/hooks/use-client-id";
 import { usePathname } from "next/navigation";
 
 const routes = [
@@ -18,8 +18,8 @@ const routes = [
         activeIcon: GoHomeFill,
     },
     {
-        label: 'My Tasks',
-        href: '/tasks',
+        label: 'My Properties',
+        href: '/properties',
         icon: GoCheckCircle,
         activeIcon: GoCheckCircleFill,
     },
@@ -38,13 +38,13 @@ const routes = [
 ]
 
 export const Navigation = () => {
-    const workspaceId = useWorkspaceId();
+    const clientId = useClientId();
     const pathname = usePathname();
 
     return (
         <ul className="flex flex-col" >
             {routes.map((item) => {
-                const fullHref = `/workspaces/${workspaceId}${item.href}`;
+                const fullHref = `/clients/${clientId}${item.href}`;
                 const isActive = pathname === fullHref;
                 const Icon = isActive ? item.activeIcon : item.icon;
 

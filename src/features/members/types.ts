@@ -6,7 +6,7 @@ export enum MemberRole {
 }
 
 export type Member = Models.Document & {
-    workspaceId: string;
+    clientId: string;
     userId: string;
     role: MemberRole;
 }

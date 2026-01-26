@@ -1,8 +1,8 @@
 import { Navbar } from "@/components/ui/navbar"
 import { Sidebar } from "@/components/ui/sidebar"
-import { CreateTaskModal } from "@/features/tasks/components/create-task-modal"
-import { EditTaskModal } from "@/features/tasks/components/edit-task-modal"
-import { CreateWorkspaceModal } from "@/features/workspaces/components/create-workspace-modal"
+import { CreatePropertyModal } from "@/features/properties/components/create-property-modal"
+import { EditPropertyModal } from "@/features/properties/components/edit-property-modal"
+import { CreateClientModal } from "@/features/clients/components/create-client-modal"
 
 interface DashboardLayoutProps {
     children: React.ReactNode
@@ -11,9 +11,9 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
     return (
         <div className="min-h-screen">
-            <CreateWorkspaceModal/>
-            <CreateTaskModal />
-            <EditTaskModal />
+            <CreateClientModal/>
+            <CreatePropertyModal />
+            <EditPropertyModal />
             <div className="flex w-full h-full">
                 <div className="fixed left-0 top-0 hidden lg:block lg:w-[264px] h-full overflow-y-auto">
                     <Sidebar/>
