@@ -24,6 +24,9 @@ export async function createSessionClient() {
       },
       get databases() {
         return new Databases(client);
+      },
+      get storage() {
+        return new Storage(client);
       }
     }
 }
@@ -40,6 +43,13 @@ export async function createAdminClient() {
         },
         get users() {
           return new Users(client);
+        }
+        ,
+        get databases() {
+          return new Databases(client);
+        },
+        get storage() {
+          return new Storage(client);
         }
   };
 }

@@ -8,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { PropertyOverview } from "@/features/properties/components/property-overview";
 import { PropertyDescription } from "@/features/properties/components/property-description";
 import { Property } from "@/features/properties/types";
+import { PropertyAttachments } from "@/features/attachments/components/property-attachments";
 
 export const PropertyIdClient = () => {
     const propertyId = usePropertyId();
@@ -32,6 +33,9 @@ export const PropertyIdClient = () => {
                 <PropertyOverview property={property}/>
                 <PropertyDescription property={property}/>
             </div>  
+            <div className="mt-6">
+                <PropertyAttachments propertyId={property.$id} />
+            </div>
         </div>
     )
 }

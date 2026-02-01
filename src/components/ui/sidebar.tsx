@@ -10,6 +10,12 @@ export const Sidebar = () => {
             <Link href='/'>
                 <Image src="/logo.svg" alt="logo" width={164} height={48} />
             </Link>
+            <Link
+                href="/clients"
+                className="mt-3 inline-block text-sm font-medium text-neutral-500 hover:text-primary transition"
+            >
+                All Clients
+            </Link>
             <Separator className="my-4"/>
             <ClientSwitcher/>
             <Separator className="my-4"/>
